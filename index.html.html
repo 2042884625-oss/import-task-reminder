@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重要事务提醒系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 3H5C3.89543 3 3 3.89543 3 5V21C3 22.1046 3.89543 23 5 23H19C20.1046 23 21 22.1046 21 21V9L15 3H9Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 3V9H15V3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 13H15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 17H15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1>重要事务提醒系统</h1>
+                <p>高效管理您的关键任务</p>
+            </div>
+            <div class="header-right">
+                <button id="add-task-btn" class="primary-btn">+ 新建事务</button>
+            </div>
+        </header>
+        
+        <section class="stats-section">
+            <div class="stat-card total">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 3H5C3.89543 3 3 3.89543 3 5V21C3 22.1046 3.89543 23 5 23H19C20.1046 23 21 22.1046 21 21V9L15 3H9Z" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 3V9H15V3" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 13H15" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 17H15" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-number" id="total-count">0</div>
+                <div class="stat-label">总事务</div>
+            </div>
+            
+            <div class="stat-card pending">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="#f39c12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="12 6 12 12 16 14" stroke="#f39c12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-number" id="pending-count">0</div>
+                <div class="stat-label">待处理</div>
+            </div>
+            
+            <div class="stat-card in-progress">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#9b59b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 6V12L16 14" stroke="#9b59b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-number" id="in-progress-count">0</div>
+                <div class="stat-label">进行中</div>
+            </div>
+            
+            <div class="stat-card completed">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 11.08V12C22 16.4183 18.4183 20 14 20H10C5.58172 20 2 16.4183 2 12V6C2 5.46957 2.21071 4.96086 2.58579 4.58579C2.96086 4.21071 3.46957 4 4 4H10" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 4L12 14.01L9 11.01" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-number" id="completed-count">0</div>
+                <div class="stat-label">已完成</div>
+            </div>
+            
+            <div class="stat-card urgent">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 8V12" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 16H12.01" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-number" id="urgent-count">0</div>
+                <div class="stat-label">紧急事务</div>
+            </div>
+        </section>
+        
+        <section class="task-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 3H5C3.89543 3 3 3.89543 3 5V21C3 22.1046 3.89543 23 5 23H19C20.1046 23 21 22.1046 21 21V9L15 3H9Z" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 3V9H15V3" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 13H15" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 17H15" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2>事务列表</h2>
+                </div>
+                <div class="section-tabs">
+                    <button class="tab-btn active" data-tab="all">全部(0)</button>
+                    <button class="tab-btn" data-tab="pending">待处理(0)</button>
+                    <button class="tab-btn" data-tab="in-progress">进行中(0)</button>
+                    <button class="tab-btn" data-tab="completed">已完成(0)</button>
+                </div>
+            </div>
+            
+            <div class="task-form" id="task-form">
+                <input type="text" id="task-title" placeholder="事务标题" required>
+                <textarea id="task-description" placeholder="事务描述"></textarea>
+                <div class="form-row">
+                    <input type="datetime-local" id="task-due-date" required>
+                    <select id="task-status" required>
+                        <option value="">选择状态</option>
+                        <option value="pending">待处理</option>
+                        <option value="in-progress">进行中</option>
+                        <option value="completed">已完成</option>
+                    </select>
+                    <select id="task-priority" required>
+                        <option value="">选择优先级</option>
+                        <option value="low">低</option>
+                        <option value="medium">中</option>
+                        <option value="high">高</option>
+                        <option value="urgent">紧急</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button id="save-task-btn" class="primary-btn">保存</button>
+                    <button id="cancel-task-btn" class="secondary-btn">取消</button>
+                </div>
+            </div>
+            
+            <div class="task-list" id="task-list">
+                <div class="empty-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 3H5C3.89543 3 3 3.89543 3 5V21C3 22.1046 3.89543 23 5 23H19C20.1046 23 21 22.1046 21 21V9L15 3H9Z" stroke="#ddd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 3V9H15V3" stroke="#ddd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 13H15" stroke="#ddd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 17H15" stroke="#ddd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p>暂无事务</p>
+                    <p>点击"新建事务"按钮添加您的第一个任务</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <h3 id="notification-title">提醒</h3>
+            <p id="notification-message">这是一条提醒消息</p>
+            <button id="close-notification" class="primary-btn">关闭</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
